@@ -6,15 +6,27 @@ This experiment demonstrates that the custom causal masking test detects informa
 
 ## Bug introduced
 
-In Attention.forward in model.py, I temporarily commented out the causal masking operation:
+In `Attention.forward` in `model.py`, I temporarily removed the causal masking operation.
 
-    scores = scores.masked_fill(future, float("-inf"))
+**Original (correct) code:**
 
-Without this operation, each position can attend to future tokens.
+```python
+scores = scores.masked_fill(future, float("-inf"))
+```
+
+**Buggy version:**
+
+```python
+# scores = scores.masked_fill(future, float("-inf"))
+```
+
+Without this operation, each position can attend to future tokens, allowing information leakage.
 
 ## Test used
 
-    python -m pytest assignment1/tests/test_student.py::test_causal_masking_blocks_future_information -v
+```bash
+python -m pytest assignment1/tests/test_student.py::test_causal_masking_blocks_future_information -v
+```
 
 ## Result with the bug
 
@@ -25,9 +37,27 @@ The test failed as expected:
 
 Changing the final token affected the logits at earlier positions, demonstrating that future information was accessible.
 
+**Test output:**
+
+```text
+[Paste the actual pytest failure output here.]
+```
+
 ## Fix and result
 
-I restored the causal masking operation and ran the same test again. It passed.
+I restored the causal masking operation:
+
+```python
+scores = scores.masked_fill(future, float("-inf"))
+```
+
+The same test passed after the fix.
+
+**Test output:**
+
+```text
+[Paste the actual pytest passing output here.]
+```
 
 The complete test suite also passed: 7 tests passed.
 
