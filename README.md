@@ -56,17 +56,22 @@ They check:
 2. Correct shifting of input and target sequences.
 3. Use of GELU in the feed-forward network when configured.
 
-A bug demonstration showing that the causal masking test detects a missing causal mask is included in `evidence/bug-demonstration.md`.
+Detailed explanations of the three tests, including their expected behaviour, the bugs they are designed to catch, and their limitations, are provided in [`assignment1/tests/TEST.md`](assignment1/tests/TEST.md).
+
+A bug demonstration showing that the causal masking test detects a missing causal mask is included in [`evidence/bug-demonstration.md`](evidence/bug-demonstration.md).
+
 
 ## Repository Structure
 
 - `assignment1/code/`: model and training implementation.
 - `assignment1/configs/`: training configurations.
-- `assignment1/tests/`: tests.
+- `assignment1/tests/`: custom tests and test explanations.
 - `evidence/`: bug demonstration.
-- `comparison.png`: comparison of training and validation metrics.
-- `report.pdf`: experiment report (to be added).
+- `comparison.png`: training and validation metric comparison.
+- `comparison-2x2.png`: additional metric comparison.
+- `report.pdf`: experimental report.
+- `a1-receipt.json`: assignment submission receipt.
 
 ## Report
 
-See `report.pdf` for the experimental setup, results, and discussion.
+See `report.pdf`(report.pdf) for the experimental setup, results, and discussion.
