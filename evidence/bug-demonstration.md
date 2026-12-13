@@ -40,9 +40,6 @@ Changing the final token affected the logits at earlier positions, demonstrating
 **Test output:**
 
 ```text
-**Test output:**
-
-```text
 assignment1/tests/test_student.py::test_causal_masking_blocks_future_information FAILED [100%]
 
 E       AssertionError: Tensor-likes are not close!
