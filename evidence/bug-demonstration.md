@@ -40,7 +40,18 @@ Changing the final token affected the logits at earlier positions, demonstrating
 **Test output:**
 
 ```text
-[Paste the actual pytest failure output here.]
+**Test output:**
+
+```text
+assignment1/tests/test_student.py::test_causal_masking_blocks_future_information FAILED [100%]
+
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 48 / 48 (100.0%)
+E       Greatest absolute difference: 0.008423268795013428 at index (0, 1, 13) (up to 1e-06 allowed)
+E       Greatest relative difference: 0.6873211860656738 at index (0, 1, 15) (up to 0 allowed)
+
+======================= 1 failed in 8.00s =======================
 ```
 
 ## Fix and result
@@ -56,7 +67,13 @@ The same test passed after the fix.
 **Test output:**
 
 ```text
-[Paste the actual pytest passing output here.]
+====================== test session starts ======================
+platform linux -- Python 3.12.16
+collected 1 item
+
+assignment1/tests/test_student.py::test_causal_masking_blocks_future_information PASSED [100%]
+
+====================== 1 passed in 17.17s =======================
 ```
 
 The complete test suite also passed: 7 tests passed.
