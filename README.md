@@ -17,7 +17,7 @@ The following components were implemented:
 - `make_targets`: creation of shifted input and target sequences.
 - `train_step`: one model training step, including backpropagation and gradient clipping.
 
-## Experiments
+## Main Experiments
 
 Two models were trained using the same dataset, tokenizer, and training configuration.
 
@@ -35,6 +35,25 @@ Two models were trained using the same dataset, tokenizer, and training configur
 | Training time | 4h 23m 18s | 4h 54m 57s |
 
 Lower validation BPB indicates better performance. The baseline achieved a slightly lower validation BPB than the GELU variant in this experiment.
+
+## Additional Experiment
+
+I conducted an additional experiment to investigate the effect of reducing the learning rate (0.001->0.0005) while keeping the baseline architecture and SiLU activation unchanged.
+
+| Setting | Baseline | Lower Learning Rate |
+|---|---:|---:|
+| Activation | SiLU | SiLU |
+| Layers | 8 | 8 |
+| Width | 512 | 512 |
+| Attention heads | 8 | 8 |
+| Context length | 512 | 512 |
+| Vocabulary size | 4,096 | 4,096 |
+| Parameters | ~28M | ~28M |
+| Training tokens | 500,006,912 | 500,006,912 |
+| Validation BPB | 1.344643 | 1.350286 |
+| Training time | 4h 23m 18s | 4h 40m 02s |
+
+The lower learning rate did not improve validation performance. Its validation BPB was slightly higher than that of the baseline. This suggests that the learning rate alone did not improve performance under the tested conditions.
 
 ## Trained Models
 
