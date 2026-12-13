@@ -57,7 +57,7 @@ The lower learning rate did not improve validation performance. Its validation B
 
 ## Trained Models
 
-Both trained models are available in the following Hugging Face repository:
+Both trained models from the main experimens are available in the following Hugging Face repository:
 
 [Hugging Face – kamenao/llm-assignment1](https://huggingface.co/kamenao/llm-assignment1)
 
