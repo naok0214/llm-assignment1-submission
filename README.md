@@ -74,4 +74,4 @@ A bug demonstration showing that the causal masking test detects a missing causa
 
 ## Report
 
-See `report.pdf`(report.pdf) for the experimental setup, results, and discussion.
+See [`report.pdf`](report.pdf) for the experimental setup, results, and discussion.
