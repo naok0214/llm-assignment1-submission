@@ -17,7 +17,7 @@ scores = scores.masked_fill(future, float("-inf"))
 **Buggy version:**
 
 ```python
-# scores = scores.masked_fill(future, float("-inf"))
+scores = scores.masked_fill(future, float("-inf"))
 ```
 
 Without this operation, each position can attend to future tokens, allowing information leakage.
