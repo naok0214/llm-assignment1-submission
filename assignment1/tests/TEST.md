@@ -18,7 +18,7 @@ The test catches errors such as a missing causal mask or an incorrectly applied 
 
 ### Limitation
 
-It does not verify that all other parts of the attention calculation, such as the attention weights or output projection, are mathematically correct.
+It only checks whether future-token information is blocked for the tested inputs. It does not verify the mathematical correctness of the attention weights, output projection, or other parts of the attention calculation.
 
 ## Test 2: Shifted Targets
 
